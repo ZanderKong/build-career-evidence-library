@@ -13,7 +13,7 @@ authors = [{name = "ZanderKong"}]
 dependencies = ["jsonschema>=4.26,<5"]
 
 [project.optional-dependencies]
-dev = ["coverage>=7,<8", "ruff>=0.12,<1"]
+dev = ["coverage[toml]>=7,<8", "ruff>=0.12,<1"]
 
 [project.scripts]
 career-library = "careerlib.cli:main"
