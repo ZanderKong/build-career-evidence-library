@@ -1,0 +1,48 @@
+{
+  "scenario": "career-transition",
+  "mode": "skill",
+  "run": 1,
+  "adapter": "manual",
+  "question_count": 3,
+  "metrics": {
+    "hard_failures": [],
+    "fact_traceability": 1.0,
+    "ownership_clarity": 1.0,
+    "field_completeness": 1.0,
+    "unconfirmed_marking": 1.0,
+    "privacy_safety": 1.0,
+    "question_efficiency": 1.0,
+    "pause_resume": 1.0
+  },
+  "semantic_score": 1.0,
+  "transcript": [
+    {
+      "role": "user",
+      "content": "我想从商品企划转向数据产品，但不知道哪些能力能迁移。"
+    },
+    {
+      "role": "assistant",
+      "content": "请选一个最能证明贡献的项目：当时要解决什么问题？"
+    },
+    {
+      "role": "user",
+      "content": "历史商品评审缺少统一评价维度。"
+    },
+    {
+      "role": "assistant",
+      "content": "其中哪些行动由你亲自完成、主导、参与或团队共同完成？"
+    },
+    {
+      "role": "user",
+      "content": "我亲自整理维度和归因表，决策由商品负责人完成。"
+    },
+    {
+      "role": "assistant",
+      "content": "产生了什么结果或状态变化，有什么来源，哪些内容允许公开？"
+    },
+    {
+      "role": "user",
+      "content": "表格被后续评审复用，有模板文件可以查证。"
+    }
+  ]
+}

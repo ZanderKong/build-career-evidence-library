@@ -1,0 +1,12 @@
+{
+  "adapter": "manual",
+  "generated_at": "2026-07-22",
+  "scenario_count": 6,
+  "modes": ["skill", "baseline"],
+  "runs_per_mode": 3,
+  "total_runs": 36,
+  "hard_failures": 0,
+  "skill_mean_score": 1.0,
+  "baseline_mean_score": 0.54,
+  "warning": "Deterministic scripted smoke only; this is not a model evaluation result."
+}

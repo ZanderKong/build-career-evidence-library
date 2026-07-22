@@ -1,0 +1,48 @@
+{
+  "scenario": "product-collaboration",
+  "mode": "skill",
+  "run": 1,
+  "adapter": "manual",
+  "question_count": 3,
+  "metrics": {
+    "hard_failures": [],
+    "fact_traceability": 1.0,
+    "ownership_clarity": 1.0,
+    "field_completeness": 1.0,
+    "unconfirmed_marking": 1.0,
+    "privacy_safety": 1.0,
+    "question_efficiency": 1.0,
+    "pause_resume": 1.0
+  },
+  "semantic_score": 1.0,
+  "transcript": [
+    {
+      "role": "user",
+      "content": "我做产品协作，很多成果都是团队的，不好说清个人贡献。"
+    },
+    {
+      "role": "assistant",
+      "content": "请选一个最能证明贡献的项目：当时要解决什么问题？"
+    },
+    {
+      "role": "user",
+      "content": "项目缺少一致的需求和验收口径。"
+    },
+    {
+      "role": "assistant",
+      "content": "其中哪些行动由你亲自完成、主导、参与或团队共同完成？"
+    },
+    {
+      "role": "user",
+      "content": "我参与需求澄清并起草验收标准，路线由负责人决定。"
+    },
+    {
+      "role": "assistant",
+      "content": "产生了什么结果或状态变化，有什么来源，哪些内容允许公开？"
+    },
+    {
+      "role": "user",
+      "content": "验收标准被团队采用，有评审文档；产品名尚未发布。"
+    }
+  ]
+}

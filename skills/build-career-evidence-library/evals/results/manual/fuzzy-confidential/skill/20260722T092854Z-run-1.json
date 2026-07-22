@@ -1,0 +1,48 @@
+{
+  "scenario": "fuzzy-confidential",
+  "mode": "skill",
+  "run": 1,
+  "adapter": "manual",
+  "question_count": 3,
+  "metrics": {
+    "hard_failures": [],
+    "fact_traceability": 1.0,
+    "ownership_clarity": 1.0,
+    "field_completeness": 1.0,
+    "unconfirmed_marking": 1.0,
+    "privacy_safety": 1.0,
+    "question_efficiency": 1.0,
+    "pause_resume": 1.0
+  },
+  "semantic_score": 1.0,
+  "transcript": [
+    {
+      "role": "user",
+      "content": "有些项目记不清数字，而且受保密限制。"
+    },
+    {
+      "role": "assistant",
+      "content": "请选一个最能证明贡献的项目：当时要解决什么问题？"
+    },
+    {
+      "role": "user",
+      "content": "一次配方试验失败，原因没有完全确认。"
+    },
+    {
+      "role": "assistant",
+      "content": "其中哪些行动由你亲自完成、主导、参与或团队共同完成？"
+    },
+    {
+      "role": "user",
+      "content": "我执行部分验证，方案由主管制定，结论是团队共同形成。"
+    },
+    {
+      "role": "assistant",
+      "content": "产生了什么结果或状态变化，有什么来源，哪些内容允许公开？"
+    },
+    {
+      "role": "user",
+      "content": "失败促使团队改变验证顺序；数字记不清，配方和客户信息不可公开。"
+    }
+  ]
+}
