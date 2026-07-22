@@ -1,0 +1,11 @@
+{
+  "source_id": "src_00000000000000000000000000000001",
+  "source_type": "user_statement",
+  "title": "访谈陈述",
+  "summary": "只保留建立事实所需的简要摘要。",
+  "excerpt": "可选的短摘录；不要默认保存完整聊天记录。",
+  "captured_at": "2026-01-01T00:00:00Z",
+  "availability": "available",
+  "disclosure": "unknown",
+  "full_text_retained": false
+}

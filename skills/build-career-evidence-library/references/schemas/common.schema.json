@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Career evidence library common definitions",
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prefixed_id": {
+      "type": "string",
+      "pattern": "^[a-z]+_[0-9a-f]{32}$"
+    },
+    "date_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["precision"],
+      "properties": {
+        "start": {"type": ["string", "null"]},
+        "end": {"type": ["string", "null"]},
+        "precision": {
+          "enum": ["day", "month", "quarter", "year", "approximate", "unknown"]
+        },
+        "current": {"type": "boolean", "default": false},
+        "note": {"type": "string"}
+      }
+    },
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id"],
+      "properties": {
+        "source_id": {"type": "string", "pattern": "^src_[0-9a-f]{32}$"},
+        "locator": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {"type": "string"},
+        "number": {"type": "number"},
+        "lower": {"type": "number"},
+        "upper": {"type": "number"},
+        "unit": {"type": "string"},
+        "currency": {"type": "string"},
+        "basis": {"type": "string"}
+      }
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fact_id", "kind", "statement", "value_status", "confirmation_status",
+        "ownership", "confidence", "disclosure", "source_refs", "updated_at"
+      ],
+      "properties": {
+        "fact_id": {"type": "string", "pattern": "^fact_[0-9a-f]{32}$"},
+        "kind": {
+          "enum": [
+            "context", "problem", "goal", "constraint", "responsibility",
+            "collaboration_boundary", "action", "method", "tool", "result",
+            "failure", "learning"
+          ]
+        },
+        "statement": {"type": "string", "minLength": 1},
+        "value_status": {
+          "enum": ["exact", "estimated", "range", "qualitative", "unknown"]
+        },
+        "value": {"$ref": "#/$defs/value"},
+        "confirmation_status": {
+          "enum": ["confirmed", "unreviewed", "conflicted", "rejected"]
+        },
+        "ownership": {
+          "enum": [
+            "individual", "led_others", "participated", "team_shared",
+            "organization_outcome", "unknown"
+          ]
+        },
+        "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+        "disclosure": {
+          "enum": ["unknown", "public", "public_after_redaction", "confidential", "restricted"]
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/source_ref"}
+        },
+        "note": {"type": "string"},
+        "updated_at": {"$ref": "#/$defs/timestamp"}
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capability_id", "category", "label", "normalized_key",
+        "basis_fact_ids", "confirmation_status"
+      ],
+      "properties": {
+        "capability_id": {"type": "string", "pattern": "^cap_[0-9a-f]{32}$"},
+        "category": {
+          "enum": [
+            "work_activity", "knowledge", "method", "tool", "domain",
+            "problem_type", "project_stage", "collaboration_management"
+          ]
+        },
+        "label": {"type": "string", "minLength": 1},
+        "normalized_key": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "aliases": {"type": "array", "items": {"type": "string"}, "default": []},
+        "basis_fact_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^fact_[0-9a-f]{32}$"}
+        },
+        "confirmation_status": {"enum": ["suggested", "confirmed"]},
+        "external_mapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["system", "version", "external_id", "label"],
+          "properties": {
+            "system": {"enum": ["onet", "esco", "custom"]},
+            "version": {"type": "string"},
+            "external_id": {"type": "string"},
+            "label": {"type": "string"}
+          }
+        }
+      }
+    },
+    "contact_field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "confirmation_status", "disclosure"],
+      "properties": {
+        "value": {"type": "string"},
+        "confirmation_status": {"enum": ["confirmed", "unreviewed", "conflicted", "rejected"]},
+        "disclosure": {
+          "enum": ["unknown", "public", "public_after_redaction", "confidential", "restricted"]
+        }
+      }
+    }
+  }
+}

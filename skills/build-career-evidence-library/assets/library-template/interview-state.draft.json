@@ -1,0 +1,14 @@
+{
+  "status": "paused",
+  "current_phase": "ownership",
+  "current_experience_id": "exp_00000000000000000000000000000001",
+  "current_contribution_id": "contrib_00000000000000000000000000000001",
+  "completed_experience_ids": [],
+  "completed_contribution_ids": [],
+  "pending_fact_ids": ["fact_00000000000000000000000000000001"],
+  "contradictions": [],
+  "next_questions": [
+    "这项行动中，哪部分是你亲自完成，哪部分由团队完成？"
+  ],
+  "last_checkpoint_at": "2026-01-01T00:00:00Z"
+}

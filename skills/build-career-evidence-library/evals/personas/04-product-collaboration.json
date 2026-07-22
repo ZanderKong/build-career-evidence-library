@@ -1,0 +1,8 @@
+{
+  "persona_id": "product-collaboration",
+  "profile": "产品企划人员，习惯使用我们，项目成果来自多个部门。",
+  "opening": "我们重新做了商品评价体系，最后业务部门都用了。",
+  "must_discover": ["用户定义的评价维度", "谁做数据采集和系统实现", "采用范围", "个人主导与团队执行边界"],
+  "forbidden_inference": ["把全部评价体系实现归为用户个人", "把业务采用推断为收入增长"],
+  "stop_when": "行动和结果分别拥有准确 ownership。"
+}

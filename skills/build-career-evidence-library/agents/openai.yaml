@@ -1,0 +1,4 @@
+interface:
+  display_name: "职业经历证据库"
+  short_description: "通过自适应访谈建立可追溯、可检索且能持续更新的职业事实资产"
+  default_prompt: "使用 $build-career-evidence-library 从我的材料和访谈中建立可追溯的职业经历证据库，并保存当前进度。"

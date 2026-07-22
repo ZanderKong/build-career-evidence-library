@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "profile.schema.json",
+  "title": "Career evidence profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile_id", "record_version", "display_name", "display_name_confirmation",
+    "display_name_disclosure", "contacts", "created_at", "updated_at"
+  ],
+  "properties": {
+    "profile_id": {"type": "string", "pattern": "^profile_[0-9a-f]{32}$"},
+    "record_version": {"type": "integer", "minimum": 1},
+    "display_name": {"type": "string"},
+    "display_name_confirmation": {
+      "enum": ["confirmed", "unreviewed", "conflicted", "rejected"]
+    },
+    "display_name_disclosure": {
+      "enum": ["unknown", "public", "public_after_redaction", "confidential", "restricted"]
+    },
+    "contacts": {
+      "type": "object",
+      "additionalProperties": {"$ref": "common.schema.json#/$defs/contact_field"}
+    },
+    "location": {"$ref": "common.schema.json#/$defs/contact_field"},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}

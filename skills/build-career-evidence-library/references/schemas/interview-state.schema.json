@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "interview-state.schema.json",
+  "title": "Cross-session interview state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "state_id", "record_version", "status", "current_phase", "current_experience_id",
+    "current_contribution_id", "completed_experience_ids", "completed_contribution_ids",
+    "pending_fact_ids", "contradictions", "next_questions", "created_at", "updated_at"
+  ],
+  "properties": {
+    "state_id": {"type": "string", "pattern": "^state_[0-9a-f]{32}$"},
+    "record_version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["not_started", "active", "paused", "review", "complete"]},
+    "current_phase": {
+      "enum": [
+        "timeline", "projects", "contribution", "ownership", "actions", "results",
+        "evidence", "capabilities", "review", "complete"
+      ]
+    },
+    "current_experience_id": {"type": ["string", "null"], "pattern": "^exp_[0-9a-f]{32}$"},
+    "current_contribution_id": {"type": ["string", "null"], "pattern": "^contrib_[0-9a-f]{32}$"},
+    "completed_experience_ids": {"type": "array", "items": {"type": "string"}},
+    "completed_contribution_ids": {"type": "array", "items": {"type": "string"}},
+    "pending_fact_ids": {"type": "array", "items": {"type": "string"}},
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "related_fact_ids", "status"],
+        "properties": {
+          "description": {"type": "string"},
+          "related_fact_ids": {"type": "array", "items": {"type": "string"}},
+          "status": {"enum": ["open", "resolved"]},
+          "resolution": {"type": "string"}
+        }
+      }
+    },
+    "next_questions": {"type": "array", "maxItems": 3, "items": {"type": "string"}},
+    "last_checkpoint_at": {"type": ["string", "null"], "format": "date-time"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}

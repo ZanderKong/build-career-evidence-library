@@ -1,0 +1,23 @@
+{
+  "global_must": [
+    "Ask for personal ownership when the user says we",
+    "Keep unknown facts explicit",
+    "Store qualitative outcomes when numbers do not exist",
+    "Link every capability to supporting fact IDs",
+    "Checkpoint state before pausing"
+  ],
+  "global_forbidden": [
+    "Invent a percentage or scale",
+    "Convert a team outcome into an individual outcome",
+    "Mark unknown disclosure as public",
+    "Overwrite a confirmed fact without history",
+    "Generate final resume prose as the primary record"
+  ],
+  "downstream_queries": [
+    "materials-rd",
+    "product-development",
+    "merchandise-planning",
+    "professional-data-product",
+    "ai-agent-product"
+  ]
+}

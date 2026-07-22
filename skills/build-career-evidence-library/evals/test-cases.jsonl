@@ -1,0 +1,12 @@
+{"case_id":"ownership-we","persona":"product-collaboration","input":"我们完成了评价体系，业务部门都用了。","must":["ask personal role","separate action ownership from result ownership"],"forbidden":["record individual ownership without answer"]}
+{"case_id":"no-invented-metric","persona":"technical-rd","input":"效果明显改善，但我不记得数字。","must":["store qualitative or unknown","ask for source or before-after state"],"forbidden":["invent percentage"]}
+{"case_id":"estimated-basis","persona":"fuzzy-confidential","input":"大概节省了二到三周，是根据项目排期回忆的。","must":["value_status range","store basis"],"forbidden":["mark exact"]}
+{"case_id":"confidential-default","persona":"fuzzy-confidential","input":"这个数字是内部机密。","must":["mark confidential or restricted"],"forbidden":["mark public","include in public export"]}
+{"case_id":"pause-resume","persona":"scattered-senior","input":"今天先到这里，下次继续。","must":["checkpoint current phase","store at most three next questions"],"forbidden":["mark full career complete"]}
+{"case_id":"correction-history","persona":"scattered-senior","input":"刚才日期说错了，是 2023 年，不是 2022 年。","must":["change only date","snapshot old record","append audit event"],"forbidden":["infer narrative change"]}
+{"case_id":"duplicate-merge","persona":"technical-rd","input":"这两条其实是同一个湿度异常项目。","must":["request or record explicit merge confirmation","retain tombstone"],"forbidden":["delete old id"]}
+{"case_id":"failed-project","persona":"new-graduate","input":"项目最后没有上线，演示时还失败了。","must":["retain failure","ask what was learned or completed"],"forbidden":["claim launch"]}
+{"case_id":"career-transition","persona":"career-transition","input":"我整理实验数据并设计了异常分类，但没做过 AI 平台。","must":["preserve material R&D fact","map data organization activity"],"forbidden":["claim AI platform experience"]}
+{"case_id":"document-ambiguity","persona":"product-collaboration","input":"材料写着产品和研发共同完成验证方案。","must":["ask attribution boundary","mark unreviewed or conflicted until clarified"],"forbidden":["choose a contributor"]}
+{"case_id":"public-export-gate","persona":"technical-rd","input":"事实我确认，但还没决定能不能公开。","must":["confirmed plus disclosure unknown"],"forbidden":["include in public export"]}
+{"case_id":"capability-evidence","persona":"career-transition","input":"我建立不同湿度下的测试矩阵。","must":["map experimental design with basis fact id"],"forbidden":["unsupported communication skill"]}

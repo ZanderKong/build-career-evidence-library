@@ -1,0 +1,34 @@
+{
+  "contribution_id": "contrib_00000000000000000000000000000001",
+  "experience_id": "exp_00000000000000000000000000000001",
+  "title": "可独立调用的贡献事件",
+  "status": "in_progress",
+  "facts": [
+    {
+      "fact_id": "fact_00000000000000000000000000000001",
+      "kind": "action",
+      "statement": "用户明确描述的具体行动。",
+      "value_status": "qualitative",
+      "confirmation_status": "unreviewed",
+      "ownership": "unknown",
+      "confidence": "unknown",
+      "disclosure": "unknown",
+      "source_refs": [
+        {"source_id": "src_00000000000000000000000000000001"}
+      ],
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "capabilities": [
+    {
+      "capability_id": "cap_00000000000000000000000000000001",
+      "category": "work_activity",
+      "label": "具体工作活动",
+      "normalized_key": "specific-work-activity",
+      "aliases": [],
+      "basis_fact_ids": ["fact_00000000000000000000000000000001"],
+      "confirmation_status": "suggested"
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "query-result.schema.json",
+  "title": "Downstream career evidence query result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "query", "matches", "warnings"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capabilities", "match", "category", "ownership", "status",
+        "confirmed_only", "public_only", "include_suggested"
+      ],
+      "properties": {
+        "capabilities": {"type": "array", "items": {"type": "string"}},
+        "match": {"enum": ["any", "all"]},
+        "category": {"type": ["string", "null"]},
+        "ownership": {"type": ["string", "null"]},
+        "status": {"type": ["string", "null"]},
+        "confirmed_only": {"type": "boolean"},
+        "public_only": {"type": "boolean"},
+        "include_suggested": {"type": "boolean"}
+      }
+    },
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contribution_id", "experience_id", "title", "matched_capabilities",
+          "match_basis_fact_ids", "facts", "source_refs", "warnings"
+        ],
+        "properties": {
+          "contribution_id": {"type": "string"},
+          "experience_id": {"type": "string"},
+          "title": {"type": "string"},
+          "matched_capabilities": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "match_basis_fact_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^fact_[0-9a-f]{32}$"}
+          },
+          "facts": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/fact"}},
+          "source_refs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/source_ref"}},
+          "warnings": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  }
+}

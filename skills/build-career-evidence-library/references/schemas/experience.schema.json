@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "experience.schema.json",
+  "title": "Career experience container",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "experience_id", "record_version", "experience_type", "title", "organization",
+    "date_range", "responsibility_facts", "source_refs", "confirmation_status",
+    "disclosure", "created_at", "updated_at"
+  ],
+  "properties": {
+    "experience_id": {"type": "string", "pattern": "^exp_[0-9a-f]{32}$"},
+    "record_version": {"type": "integer", "minimum": 1},
+    "experience_type": {
+      "enum": [
+        "employment", "project", "education", "research", "volunteer", "freelance",
+        "entrepreneurship", "internship", "caregiving", "career_break", "other"
+      ]
+    },
+    "title": {"type": "string"},
+    "organization": {"type": "string"},
+    "official_title": {"type": "string"},
+    "date_range": {"$ref": "common.schema.json#/$defs/date_range"},
+    "team_context": {"type": "string"},
+    "responsibility_facts": {
+      "type": "array",
+      "items": {"$ref": "common.schema.json#/$defs/fact"}
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "common.schema.json#/$defs/source_ref"}
+    },
+    "confirmation_status": {
+      "enum": ["confirmed", "unreviewed", "conflicted", "rejected"]
+    },
+    "disclosure": {
+      "enum": ["unknown", "public", "public_after_redaction", "confidential", "restricted"]
+    },
+    "status": {"enum": ["active", "complete", "archived"], "default": "active"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source.schema.json",
+  "title": "Evidence source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id", "record_version", "source_type", "title", "summary", "captured_at",
+    "availability", "disclosure", "full_text_retained", "created_at", "updated_at"
+  ],
+  "properties": {
+    "source_id": {"type": "string", "pattern": "^src_[0-9a-f]{32}$"},
+    "record_version": {"type": "integer", "minimum": 1},
+    "source_type": {
+      "enum": [
+        "user_statement", "document", "data", "certificate", "work_sample",
+        "public_url", "third_party_statement"
+      ]
+    },
+    "title": {"type": "string", "minLength": 1},
+    "summary": {"type": "string"},
+    "excerpt": {"type": "string"},
+    "locator": {"type": "string"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "availability": {"enum": ["available", "unavailable", "unknown"]},
+    "disclosure": {
+      "enum": ["unknown", "public", "public_after_redaction", "confidential", "restricted"]
+    },
+    "full_text_retained": {"type": "boolean", "default": false},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}
