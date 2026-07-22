@@ -1,0 +1,10 @@
+{
+  "upsert_facts": [
+    {
+      "fact_id": "fact_REPLACE_WITH_EXISTING_ID",
+      "ownership": "led_others",
+      "confirmation_status": "confirmed",
+      "disclosure": "unknown"
+    }
+  ]
+}

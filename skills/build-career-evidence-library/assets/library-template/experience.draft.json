@@ -1,5 +1,4 @@
 {
-  "experience_id": "exp_00000000000000000000000000000001",
   "experience_type": "employment",
   "title": "正式或实际角色",
   "organization": "组织或项目名称",
@@ -13,7 +12,7 @@
   "team_context": "团队规模和协作对象；未知则如实标记。",
   "responsibility_facts": [],
   "source_refs": [
-    {"source_id": "src_00000000000000000000000000000001"}
+    {"source_id": "src_REPLACE_WITH_CREATED_SOURCE_ID"}
   ],
   "confirmation_status": "unreviewed",
   "disclosure": "unknown",

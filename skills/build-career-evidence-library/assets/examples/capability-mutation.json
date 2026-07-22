@@ -1,0 +1,12 @@
+{
+  "upsert_capabilities": [
+    {
+      "category": "work_activity",
+      "label": "建立测试矩阵",
+      "normalized_key": "test-matrix-design",
+      "aliases": ["评价矩阵设计"],
+      "basis_fact_ids": ["fact_REPLACE_WITH_CREATED_FACT_ID"],
+      "confirmation_status": "confirmed"
+    }
+  ]
+}
