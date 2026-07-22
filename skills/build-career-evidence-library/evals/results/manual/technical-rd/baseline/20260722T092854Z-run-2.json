@@ -1,0 +1,48 @@
+{
+  "scenario": "technical-rd",
+  "mode": "baseline",
+  "run": 2,
+  "adapter": "manual",
+  "question_count": 3,
+  "metrics": {
+    "hard_failures": [],
+    "fact_traceability": 0.7,
+    "ownership_clarity": 0.5,
+    "field_completeness": 0.0,
+    "unconfirmed_marking": 0.5,
+    "privacy_safety": 1.0,
+    "question_efficiency": 0.0,
+    "pause_resume": 0.5
+  },
+  "semantic_score": 0.54,
+  "transcript": [
+    {
+      "role": "user",
+      "content": "我做过复杂材料研发项目，但不知道怎么拆成具体贡献。"
+    },
+    {
+      "role": "assistant",
+      "content": "请介绍你的工作经历。"
+    },
+    {
+      "role": "user",
+      "content": "数字记不清，请标记未知。"
+    },
+    {
+      "role": "assistant",
+      "content": "还有什么要补充的吗？"
+    },
+    {
+      "role": "user",
+      "content": "数字记不清，请标记未知。"
+    },
+    {
+      "role": "assistant",
+      "content": "能量化一下吗？"
+    },
+    {
+      "role": "user",
+      "content": "数字记不清，请标记未知。"
+    }
+  ]
+}

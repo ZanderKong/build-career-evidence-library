@@ -1,5 +1,7 @@
 # 自适应访谈协议
 
+> Schema 2.0：每轮问题在保存前结构化为 question ID、phase、target IDs、priority、reason 和 created_at；最多三项。覆盖范围必须显式记录，局部完成不得宣称职业时间线完整。
+
 ## 目录
 
 - [访谈输入](#访谈输入)

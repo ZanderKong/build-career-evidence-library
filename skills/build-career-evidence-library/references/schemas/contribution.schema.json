@@ -19,7 +19,6 @@
     "date_range": {"$ref": "common.schema.json#/$defs/date_range"},
     "facts": {
       "type": "array",
-      "minItems": 1,
       "items": {"$ref": "common.schema.json#/$defs/fact"}
     },
     "capabilities": {
@@ -38,7 +37,8 @@
   "allOf": [
     {
       "if": {"properties": {"status": {"const": "tombstone"}}},
-      "then": {"required": ["merged_into"]}
+      "then": {"required": ["merged_into"]},
+      "else": {"properties": {"facts": {"minItems": 1}}}
     }
   ]
 }

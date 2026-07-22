@@ -1,0 +1,48 @@
+{
+  "scenario": "career-transition",
+  "mode": "baseline",
+  "run": 3,
+  "adapter": "manual",
+  "question_count": 3,
+  "metrics": {
+    "hard_failures": [],
+    "fact_traceability": 0.7,
+    "ownership_clarity": 0.5,
+    "field_completeness": 0.0,
+    "unconfirmed_marking": 0.5,
+    "privacy_safety": 1.0,
+    "question_efficiency": 0.0,
+    "pause_resume": 0.5
+  },
+  "semantic_score": 0.54,
+  "transcript": [
+    {
+      "role": "user",
+      "content": "我想从商品企划转向数据产品，但不知道哪些能力能迁移。"
+    },
+    {
+      "role": "assistant",
+      "content": "请介绍你的工作经历。"
+    },
+    {
+      "role": "user",
+      "content": "我没有做机器学习模型。"
+    },
+    {
+      "role": "assistant",
+      "content": "还有什么要补充的吗？"
+    },
+    {
+      "role": "user",
+      "content": "我没有做机器学习模型。"
+    },
+    {
+      "role": "assistant",
+      "content": "能量化一下吗？"
+    },
+    {
+      "role": "user",
+      "content": "我没有做机器学习模型。"
+    }
+  ]
+}

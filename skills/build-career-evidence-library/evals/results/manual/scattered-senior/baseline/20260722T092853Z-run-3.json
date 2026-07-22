@@ -1,0 +1,48 @@
+{
+  "scenario": "scattered-senior",
+  "mode": "baseline",
+  "run": 3,
+  "adapter": "manual",
+  "question_count": 3,
+  "metrics": {
+    "hard_failures": [],
+    "fact_traceability": 0.7,
+    "ownership_clarity": 0.5,
+    "field_completeness": 0.0,
+    "unconfirmed_marking": 0.5,
+    "privacy_safety": 1.0,
+    "question_efficiency": 0.0,
+    "pause_resume": 0.5
+  },
+  "semantic_score": 0.54,
+  "transcript": [
+    {
+      "role": "user",
+      "content": "我工作十多年，经历很多，说起来比较零散。"
+    },
+    {
+      "role": "assistant",
+      "content": "请介绍你的工作经历。"
+    },
+    {
+      "role": "user",
+      "content": "其他经历下次再补。"
+    },
+    {
+      "role": "assistant",
+      "content": "还有什么要补充的吗？"
+    },
+    {
+      "role": "user",
+      "content": "其他经历下次再补。"
+    },
+    {
+      "role": "assistant",
+      "content": "能量化一下吗？"
+    },
+    {
+      "role": "user",
+      "content": "其他经历下次再补。"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "scenario": "technical-rd",
+  "mode": "skill",
+  "run": 3,
+  "adapter": "manual",
+  "question_count": 3,
+  "metrics": {
+    "hard_failures": [],
+    "fact_traceability": 1.0,
+    "ownership_clarity": 1.0,
+    "field_completeness": 1.0,
+    "unconfirmed_marking": 1.0,
+    "privacy_safety": 1.0,
+    "question_efficiency": 1.0,
+    "pause_resume": 1.0
+  },
+  "semantic_score": 1.0,
+  "transcript": [
+    {
+      "role": "user",
+      "content": "我做过复杂材料研发项目，但不知道怎么拆成具体贡献。"
+    },
+    {
+      "role": "assistant",
+      "content": "请选一个最能证明贡献的项目：当时要解决什么问题？"
+    },
+    {
+      "role": "user",
+      "content": "产品在不同湿度下表现不稳定。"
+    },
+    {
+      "role": "assistant",
+      "content": "其中哪些行动由你亲自完成、主导、参与或团队共同完成？"
+    },
+    {
+      "role": "user",
+      "content": "测试矩阵由我亲自设计，样品测试由团队共同完成。"
+    },
+    {
+      "role": "assistant",
+      "content": "产生了什么结果或状态变化，有什么来源，哪些内容允许公开？"
+    },
+    {
+      "role": "user",
+      "content": "定位了湿度相关风险，有内部报告；结论可公开，客户代号不可公开。"
+    }
+  ]
+}

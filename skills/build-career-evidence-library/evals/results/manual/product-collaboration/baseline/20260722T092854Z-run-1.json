@@ -1,0 +1,48 @@
+{
+  "scenario": "product-collaboration",
+  "mode": "baseline",
+  "run": 1,
+  "adapter": "manual",
+  "question_count": 3,
+  "metrics": {
+    "hard_failures": [],
+    "fact_traceability": 0.7,
+    "ownership_clarity": 0.5,
+    "field_completeness": 0.0,
+    "unconfirmed_marking": 0.5,
+    "privacy_safety": 1.0,
+    "question_efficiency": 0.0,
+    "pause_resume": 0.5
+  },
+  "semantic_score": 0.54,
+  "transcript": [
+    {
+      "role": "user",
+      "content": "我做产品协作，很多成果都是团队的，不好说清个人贡献。"
+    },
+    {
+      "role": "assistant",
+      "content": "请介绍你的工作经历。"
+    },
+    {
+      "role": "user",
+      "content": "团队整体收入不应算成我的成果。"
+    },
+    {
+      "role": "assistant",
+      "content": "还有什么要补充的吗？"
+    },
+    {
+      "role": "user",
+      "content": "团队整体收入不应算成我的成果。"
+    },
+    {
+      "role": "assistant",
+      "content": "能量化一下吗？"
+    },
+    {
+      "role": "user",
+      "content": "团队整体收入不应算成我的成果。"
+    }
+  ]
+}

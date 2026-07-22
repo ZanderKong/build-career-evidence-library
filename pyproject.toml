@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "build-career-evidence-library"
+version = "0.2.0"
+description = "A safe, traceable career evidence library CLI and Codex Skill"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "ZanderKong"}]
+dependencies = ["jsonschema>=4.26,<5"]
+
+[project.optional-dependencies]
+dev = ["coverage[toml]>=7,<8", "ruff>=0.12,<1"]
+
+[project.scripts]
+career-library = "careerlib.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "skills/build-career-evidence-library"}
+packages = ["careerlib", "references", "evals", "evals.harness", "evals.harness.adapters"]
+
+[tool.setuptools.package-data]
+references = ["schemas/*.schema.json"]
+evals = ["scenarios/**/*.json", "jd-cases/*.json", "jd-cases/*.md"]
+
+[tool.setuptools.data-files]
+"share/build-career-evidence-library" = ["skills/build-career-evidence-library/SKILL.md"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.coverage.run]
+branch = true
+source = ["careerlib"]
+omit = ["*/careerlib/cli.py"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true

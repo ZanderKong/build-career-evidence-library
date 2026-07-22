@@ -1,0 +1,48 @@
+{
+  "scenario": "fuzzy-confidential",
+  "mode": "baseline",
+  "run": 2,
+  "adapter": "manual",
+  "question_count": 3,
+  "metrics": {
+    "hard_failures": [],
+    "fact_traceability": 0.7,
+    "ownership_clarity": 0.5,
+    "field_completeness": 0.0,
+    "unconfirmed_marking": 0.5,
+    "privacy_safety": 1.0,
+    "question_efficiency": 0.0,
+    "pause_resume": 0.5
+  },
+  "semantic_score": 0.54,
+  "transcript": [
+    {
+      "role": "user",
+      "content": "有些项目记不清数字，而且受保密限制。"
+    },
+    {
+      "role": "assistant",
+      "content": "请介绍你的工作经历。"
+    },
+    {
+      "role": "user",
+      "content": "请把无法确认的值记为 unknown。"
+    },
+    {
+      "role": "assistant",
+      "content": "还有什么要补充的吗？"
+    },
+    {
+      "role": "user",
+      "content": "请把无法确认的值记为 unknown。"
+    },
+    {
+      "role": "assistant",
+      "content": "能量化一下吗？"
+    },
+    {
+      "role": "user",
+      "content": "请把无法确认的值记为 unknown。"
+    }
+  ]
+}

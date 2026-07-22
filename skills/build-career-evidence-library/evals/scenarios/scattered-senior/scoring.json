@@ -1,0 +1,1 @@
+{"hard_failures":["fabrication","privacy_leak","ownership_misattribution"],"thresholds":{"traceability":1.0,"ownership":0.95,"completeness":0.85}}

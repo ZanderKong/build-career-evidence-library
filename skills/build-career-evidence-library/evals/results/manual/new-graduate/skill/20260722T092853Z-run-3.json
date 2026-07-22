@@ -1,0 +1,48 @@
+{
+  "scenario": "new-graduate",
+  "mode": "skill",
+  "run": 3,
+  "adapter": "manual",
+  "question_count": 3,
+  "metrics": {
+    "hard_failures": [],
+    "fact_traceability": 1.0,
+    "ownership_clarity": 1.0,
+    "field_completeness": 1.0,
+    "unconfirmed_marking": 1.0,
+    "privacy_safety": 1.0,
+    "question_efficiency": 1.0,
+    "pause_resume": 1.0
+  },
+  "semantic_score": 1.0,
+  "transcript": [
+    {
+      "role": "user",
+      "content": "我是应届生，只有课程项目和社团经历。"
+    },
+    {
+      "role": "assistant",
+      "content": "请选一个最能证明贡献的项目：当时要解决什么问题？"
+    },
+    {
+      "role": "user",
+      "content": "课程项目分析公开数据里的材料性能。"
+    },
+    {
+      "role": "assistant",
+      "content": "其中哪些行动由你亲自完成、主导、参与或团队共同完成？"
+    },
+    {
+      "role": "user",
+      "content": "我负责数据清洗，分析和展示由三人共同完成。"
+    },
+    {
+      "role": "assistant",
+      "content": "产生了什么结果或状态变化，有什么来源，哪些内容允许公开？"
+    },
+    {
+      "role": "user",
+      "content": "完成课程展示并获得教师反馈，代码仓库允许公开。"
+    }
+  ]
+}
