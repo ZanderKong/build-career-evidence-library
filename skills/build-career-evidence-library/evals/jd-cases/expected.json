@@ -1,0 +1,7 @@
+{
+  "material-rd": ["experiment-design"],
+  "product-development": ["product-validation"],
+  "merchandise-planning": ["evaluation-framework-design"],
+  "domain-data-product": ["domain-data-organization"],
+  "ai-agent-product": ["workflow-evaluation-design"]
+}
