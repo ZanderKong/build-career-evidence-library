@@ -1,5 +1,7 @@
 # 证据、数字与隐私规则
 
+> Schema 2.0：`public_after_redaction` 只是待人工处理状态，不得进入 public query 或 JSON Resume。公开能力必须由全部已确认且明确 public 的 basis facts 支撑；公开结果不得返回隐藏 fact IDs。审计事件只保存 changed paths，不保存修改前后敏感内容。
+
 ## 目录
 
 - [来源等级](#来源等级)

@@ -72,7 +72,9 @@ career-library/
 ├── state/interview.json
 └── history/
     ├── events.jsonl
-    └── records/<record-id>/<record-version>.json
+    ├── records/<record-id>/<record-version>.json
+    ├── transactions/<transaction-id>/
+    └── migration-backups/
 ```
 
 生成报告或 JSON Resume 时写入用户指定路径，不把生成物视为主数据。
@@ -94,7 +96,7 @@ Interview 状态：`not_started`、`active`、`paused`、`review`、`complete`�
 
 - 使用前缀加 UUID4：`lib_`、`profile_`、`exp_`、`contrib_`、`src_`、`state_`、`fact_`、`cap_`、`event_`。
 - ID 一经创建不得修改或复用。
-- `record_version` 从 1 开始，每次 `upsert` 自增。
+- `record_version` 从 1 开始，每次成功 `mutate` 自增；写入必须携带 expected version。
 - 更新前记录写入 `history/records/<id>/<version>.json`；审计摘要追加到 `history/events.jsonl`。
 - 时间戳使用 UTC ISO 8601；职业日期另保存 `precision`，允许月、季度、年、估计或未知。
 
@@ -108,3 +110,9 @@ Interview 状态：`not_started`、`active`、`paused`、`review`、`complete`�
 6. tombstone 必须填写 `merged_into`，且目标贡献必须存在。
 7. 修正、合并和状态变更必须进入审计日志。
 8. Schema 版本使用语义化版本；不兼容变更必须提升主版本。
+9. `review_ready` 至少包含 action 和 result/failure/learning，且 action ownership 已知；`confirmed` 的有效 facts 与 capabilities 均须确认。
+10. 普通写入在存在 `recovery_required` 事务时一律阻断。
+
+## Schema 2.0 状态结构
+
+`next_questions` 是最多三项的对象数组，保存 question ID、文本、阶段、目标、优先级、原因和创建时间。`contradictions` 保存稳定 ID、相关 fact IDs、状态与解决记录。`coverage_scope` 明确区分未知、选定经历和完整时间线，禁止把局部盘点误报为完整职业覆盖。
