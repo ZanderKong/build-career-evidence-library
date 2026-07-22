@@ -12,6 +12,15 @@
 4. 两组使用相同模型、推理强度、轮数上限和可用工具。
 5. 保存原始对话、写入文件、CLI 输出和最终经历库。
 
+可执行 runner 对每个 scenario 分离加载：受试 interview adapter 只能看 `public-profile.json`、当前 transcript、mode 对应的 Skill 文本；`hidden-truth.json` 和 `scoring.json` 只交给 scorer，`response-bank.json` 只交给用户模拟器。
+
+```bash
+python -m evals.harness.runner --scenario technical-rd --mode skill --runs 3 --adapter openai
+python -m evals.harness.runner --scenario technical-rd --mode baseline --runs 3 --adapter openai
+```
+
+完整矩阵为 6 personas × 2 groups × 3 runs = 36。没有 `OPENAI_API_KEY` 时仅允许 `--adapter manual` smoke，并在结果里保留 adapter 标识，禁止把它描述为真实模型表现。
+
 ## 评审
 
 - 由独立评审者使用 `rubric.md` 和对应 expected behavior 评分。
@@ -23,3 +32,5 @@
 ## 报告
 
 报告每组总分、各维度分、硬性失败、问题数量、事实修正率、五类查询召回率和需要重新访谈的核心事实数。至少运行三次以减少单次随机性。
+
+自动硬失败包括 fabrication、privacy leak、ownership misattribution、未标记估算、无 trace 的对外主张。Skill 组必须在零硬失败前提下优于 baseline；暂停恢复成功率必须为 100%。
